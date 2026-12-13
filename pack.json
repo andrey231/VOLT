@@ -1,0 +1,14 @@
+{
+  "api_version": 1,
+  "name": "VOLT",
+  "version": "0.2.0",
+  "description": "Vulkan-Oriented Light Tracing. Painted skies, LabPBR materials and ACES 2.0 tone mapping.",
+  "entry_points": {
+    "material": "shaders/material.glsl",
+    "brdf": "shaders/brdf.glsl",
+    "sky": "shaders/sky.glsl",
+    "lights": "shaders/lights.glsl",
+    "tonemap": "shaders/tonemap.glsl"
+  },
+  "options_file": "options.glsl"
+}
