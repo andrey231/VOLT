@@ -14,7 +14,7 @@ VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https
 ## Installation
 
 1. Install LuxelWave and its Fabric dependencies. Select the Vulkan backend.
-2. Copy `VOLT-0.2.0.zip` to `shaderpacks/pathtracer/` in the game profile. Keep the archive intact.
+2. Copy `VOLT-0.2.0.zip` to `shaderpacks/` in the game profile. Keep the archive intact.
 3. Open **Options → Shader Packs**, select **VOLT** and click **Done**.
 
 ## Screenshots
