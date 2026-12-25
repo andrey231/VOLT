@@ -2,6 +2,18 @@
 #define PT_LABPBR_NORMAL_OPENGL
 #endif
 
+#define PT_WATER_ALBEDO
+
+vec3 pt_water_albedo(vec3 albedo, vec3 tint, float distance, vec3 normal) {
+	if (pt.sunDir.w <= 0.0 || pt.underwater != 0u || normal.y < 0.7 || distance <= 16.0) return albedo;
+
+	vec3 ocean = vec3(63.0, 118.0, 228.0) / 255.0;
+	vec3 shift = tint - ocean;
+	vec3 pigment = vec3(0.055, 0.272, 0.375) + shift * vec3(0.54, 0.48, 0.33);
+	float blend = smoothstep(16.0, 86.0, distance);
+	return mix(albedo, pt_srgb_to_linear(max(pigment, vec3(0.012))), blend);
+}
+
 PtSurface pt_material(PtMaterialInput m) {
 	PtSurface s;
 	s.albedo = pt_srgb_to_linear(m.albedo.rgb * m.tint);
