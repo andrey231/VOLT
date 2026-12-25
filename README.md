@@ -2,7 +2,7 @@
 
 VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https://github.com/andrey231/PathTracer) on Minecraft Java Edition 26.3. It implements Pack API v1.
 
-[Download VOLT 0.2.0](https://github.com/andrey231/VOLT/releases/download/v0.2.0/VOLT-0.2.0.zip) · [Get LuxelWave](https://github.com/andrey231/PathTracer/releases/tag/v0.1.0-beta.3)
+[Download VOLT 0.2.0](https://github.com/andrey231/VOLT/releases/download/v0.2.0/VOLT-0.2.0.zip) · [Get LuxelWave](https://github.com/andrey231/PathTracer/releases/tag/v0.1.0-beta.4)
 
 ## Features
 
