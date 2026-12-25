@@ -7,7 +7,7 @@ def main():
     root = Path(__file__).resolve().parent
     manifest_path = root / "pack.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    sources = [manifest_path, root / "pack.png", root / manifest["options_file"]]
+    sources = [manifest_path, root / "LICENSE", root / "pack.png", root / manifest["options_file"]]
     shaders = sorted((root / "shaders").rglob("*.glsl"))
     for entry in manifest["entry_points"].values():
         if root / entry not in shaders:

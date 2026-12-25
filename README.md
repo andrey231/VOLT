@@ -2,7 +2,7 @@
 
 VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https://github.com/andrey231/PathTracer) on Minecraft Java Edition 26.3. It implements Pack API v1.
 
-[Download VOLT 0.2.0](https://github.com/andrey231/VOLT/releases/download/v0.2.0/VOLT-0.2.0.zip) · [Get LuxelWave](https://github.com/andrey231/PathTracer/releases/tag/v0.1.0-beta.4)
+[Download VOLT 0.2.1](https://github.com/andrey231/VOLT/releases/download/v0.2.1/VOLT-0.2.1.zip) · [Get LuxelWave](https://github.com/andrey231/PathTracer/releases/tag/v0.1.0-beta.5)
 
 ## Features
 
@@ -14,7 +14,7 @@ VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https
 ## Installation
 
 1. Install LuxelWave and its Fabric dependencies. Select the Vulkan backend.
-2. Copy `VOLT-0.2.0.zip` to `shaderpacks/` in the game profile. Keep the archive intact.
+2. Copy `VOLT-0.2.1.zip` to `shaderpacks/` in the game profile. Keep the archive intact.
 3. Open **Options → Shader Packs**, select **VOLT** and click **Done**.
 
 ## Screenshots
@@ -55,7 +55,7 @@ Open **Options → Shader Packs → Shader Settings** with VOLT selected. LuxelW
 
 ## Build
 
-Run `python build.py` from the repository root. The script uses the Python 3 standard library and writes `dist/VOLT-0.2.0.zip`. The archive contains the manifest, icon, option definitions and GLSL sources. LuxelWave compiles the shaders at resource load time.
+Run `python build.py` from the repository root. The script uses the Python 3 standard library and writes `dist/VOLT-0.2.1.zip`. The archive contains the manifest, license, icon, option definitions and GLSL sources. LuxelWave compiles the shaders at resource load time.
 
 ## Shader modules
 
@@ -72,3 +72,7 @@ Run `python build.py` from the repository root. The script uses the Python 3 sta
 | [fog.glsl](shaders/atmosphere/fog.glsl) | Compute volumetric scattering, extinction and sun shafts |
 | [lights.glsl](shaders/lights.glsl) | Apply emitter color mapping and distance attenuation with a cutoff at the light level plus one block |
 | [tonemap.glsl](shaders/tonemap.glsl) | Apply exposure and call the host's ACES 2.0 output transform |
+
+## License
+
+VOLT is licensed under the [Mozilla Public License 2.0](LICENSE) (MPL-2.0).
