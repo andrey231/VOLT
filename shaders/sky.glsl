@@ -36,4 +36,9 @@ vec3 pt_cloud(vec3 n, vec3 color) {
 	return mix(night, base, smoothstep(-0.19, 0.04, sd.y)) * (face * CLOUD_BRIGHTNESS + 0.25 * sun);
 }
 
+#if VOLUMETRIC_CLOUDS && PT_CLOUD_VOLUME_API >= 2
+#define PT_VOLUME_CLOUDS
+#include "shaders/atmosphere/clouds.glsl"
+#endif
+
 #include "shaders/atmosphere/fog.glsl"

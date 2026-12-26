@@ -20,22 +20,35 @@ vec3 volt_air_color(vec3 dir) {
 	return air;
 }
 
+#define PT_SHAFT_SAMPLE volt_shaft_sample
+#define PT_SHAFT_SCATTER volt_sun_shafts
 float volt_shadow = 0.0;
+#ifndef PT_SHAFT_INTEGRATED
 float volt_last_distance = 0.0;
+#endif
+
+vec3 volt_shaft_sample(vec3 visibility, float span) {
+	float occlusion = 1.0 - clamp(dot(visibility, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+	float optical = span * 0.28;
+	float decay = exp(-optical);
+	float average = mix(occlusion, volt_shadow, (1.0 - decay) / max(optical, 0.00001));
+	volt_shadow = mix(occlusion, volt_shadow, decay);
+	float gap = smoothstep(0.06, 0.84, 1.0 - occlusion);
+	return visibility * average * mix(0.42, 1.38, gap);
+}
 
 vec3 volt_sun_shafts(float distance, float cosine, vec3 incident) {
-	if (GOD_RAYS <= 0.0 || distance >= 64.0 || pt.sunDir.y <= 0.0) return vec3(0);
+	if (GOD_RAYS <= 0.0 || distance >= 64.0 || pt.sunDir.y <= 0.04) return vec3(0);
 
-	float visibility = incident.r / max(pt_sun_irradiance().r, 0.001);
-	float lit = smoothstep(0.0, 0.75, visibility);
-	float contrast = volt_shadow;
-	float span = distance - volt_last_distance;
+#ifndef PT_SHAFT_INTEGRATED
+	vec3 sun = pt_sun_irradiance();
+	incident = sun * volt_shaft_sample(incident / max(sun, vec3(0.001)), distance - volt_last_distance);
 	volt_last_distance = distance;
-	volt_shadow = mix(1.0 - lit, volt_shadow, exp(-span * 0.21));
-	float forward = max(cosine, 0.0);
-	float phase = 3.4 + 2.6 * pow(forward, 4.0);
-	float fade = smoothstep(1.0, 5.0, distance) * (1.0 - smoothstep(18.0, 64.0, distance));
-	return incident * (GOD_RAYS * contrast * phase * fade * volt_clear() * smoothstep(0.04, 0.22, pt.sunDir.y));
+#endif
+	float d = max(1.0 + 0.55 * 0.55 - 1.1 * cosine, 0.2025);
+	float phase = 1.75 + 1.23 * (1.0 - 0.55 * 0.55) / (d * sqrt(d));
+	float fade = smoothstep(0.5, 4.0, distance) * (1.0 - smoothstep(16.0, 64.0, distance));
+	return incident * (GOD_RAYS * phase * fade * volt_clear() * smoothstep(0.04, 0.22, pt.sunDir.y));
 }
 
 vec4 pt_fog_medium(float altitude, float distance, float cosine, vec3 incident, vec3 local, vec3 dir) {
@@ -65,7 +78,10 @@ vec4 pt_fog_medium(float altitude, float distance, float cosine, vec3 incident, 
 	float phase = 0.84 * inversesqrt(pow(max(1.16 - 0.8 * cosine, 0.36), 3.0));
 	vec3 scatter = incident * vec3(0.082, 0.101, 0.135) * phase;
 	scatter = mix(scatter, volt_air_color(dir), 0.84 * farWeight);
+
+#ifndef PT_SHAFT_INTEGRATED
 	scatter += volt_sun_shafts(distance, cosine, incident);
+#endif
 	scatter += local * 0.23;
 	return vec4(scatter, density);
 }

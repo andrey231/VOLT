@@ -14,6 +14,7 @@
 #define GOD_RAYS 1.0 // [0..3] God rays | Sun shafts in shadowed Overworld air. Requires volumetric fog. Set to zero to disable.
 #define PT_TONE_MAPPING true // [false true] ACES 2.0 tone mapping | Maps scene brightness to the SDR or HDR output range.
 #define EXPOSURE 1.0 // [0.05..8] Exposure | Adjusts scene exposure before tone mapping.
+#define VOLUMETRIC_CLOUDS false // [false true] Volumetric clouds | Use Japan volumetric clouds instead of Minecraft clouds. Requires cloud rendering in Video Settings.
 #define CLOUD_BRIGHTNESS 1.1 // [0..4] Cloud brightness | Adjusts the brightness of clouds.
 
 // @group Materials
