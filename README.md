@@ -1,8 +1,8 @@
 # VOLT
 
-VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https://github.com/andrey231/PathTracer) on Minecraft Java Edition 26.3. It implements Pack API v1.
+VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https://github.com/andrey231/PathTracer) on Minecraft Java Edition 26.4.1. It implements Pack API v1.
 
-[Download VOLT 0.3](https://github.com/andrey231/VOLT/releases/download/v0.3/VOLT-0.3.zip) · [Get LuxelWave](https://github.com/andrey231/PathTracer/releases/tag/v0.1.0-beta.9)
+[Download VOLT 0.3.3](https://github.com/andrey231/VOLT/releases/download/v0.3.3/VOLT-0.3.3.zip) · [Get LuxelWave](https://github.com/andrey231/PathTracer/releases/tag/v0.1.0-beta.10)
 
 ## Features
 
@@ -15,7 +15,7 @@ VOLT (Vulkan-Oriented Light Tracing) is a GLSL shader pack for [LuxelWave](https
 ## Installation
 
 1. Install LuxelWave and its Fabric dependencies. Select the Vulkan backend.
-2. Copy `VOLT-0.3.zip` to `shaderpacks/` in the game profile. Keep the archive intact.
+2. Copy `VOLT-0.3.3.zip` to `shaderpacks/` in the game profile. Keep the archive intact.
 3. Open **Options → Shader Packs**, select **VOLT** and click **Done**.
 
 ## Screenshots
@@ -57,7 +57,7 @@ Open **Options → Shader Packs → Shader Settings** with VOLT selected. LuxelW
 
 ## Build
 
-Run `python build.py` from the repository root. The script uses the Python 3 standard library and writes `dist/VOLT-0.3.zip`. The archive contains the manifest, license, icon, option definitions and GLSL sources. LuxelWave compiles the shaders at resource load time.
+Run `python build.py` from the repository root. The script uses the Python 3 standard library and writes `dist/VOLT-0.3.3.zip`. The archive contains the manifest, license, icon, option definitions and GLSL sources. LuxelWave compiles the shaders at resource load time.
 
 ## Shader modules
 
